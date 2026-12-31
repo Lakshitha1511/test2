@@ -76,10 +76,10 @@ export default function Navbar() {
             </>
           ) : (
             <>
-              <Link to="/auth" className="btn btn-ghost btn-sm">
+              <Link to="/login" className="btn btn-ghost btn-sm">
                 Login
               </Link>
-              <Link to="/auth?mode=register" className="btn btn-primary btn-sm">
+              <Link to="/register" className="btn btn-primary btn-sm">
                 Register
               </Link>
             </>
@@ -122,10 +122,10 @@ export default function Navbar() {
               </>
             ) : (
               <>
-                <Link to="/auth" className="btn btn-ghost" onClick={closeMenu}>
+                <Link to="/login" className="btn btn-ghost" onClick={closeMenu}>
                   Login
                 </Link>
-                <Link to="/auth?mode=register" className="btn btn-primary" onClick={closeMenu}>
+                <Link to="/register" className="btn btn-primary" onClick={closeMenu}>
                   Register
                 </Link>
               </>
