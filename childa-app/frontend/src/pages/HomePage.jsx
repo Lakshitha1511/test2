@@ -187,10 +187,10 @@ export default function HomePage() {
                 <BookOpen size={18} />
                 <span>{t.hero.learnMore}</span>
               </a>
-              <a href="#get-help" className="btn hp-btn-help">
+              <Link to="/support" className="btn hp-btn-help">
                 <HelpCircle size={18} />
                 <span>{t.hero.getHelp}</span>
-              </a>
+              </Link>
             </div>
           </div>
 

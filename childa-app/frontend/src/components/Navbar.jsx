@@ -46,7 +46,7 @@ export default function Navbar() {
     { label: t.nav.learn, href: '/#learn-more' },
     { label: t.nav.quiz, href: '/#quiz' },
     { label: t.nav.resources, href: '/#resources' },
-    { label: t.nav.contact, href: '/#contact' },
+    { label: t.nav.contact, href: '/support' },
   ];
 
   const closeMenu = () => setOpen(false);
