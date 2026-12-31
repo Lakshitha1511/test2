@@ -14,6 +14,10 @@ const dashboardRoutes = require('./routes/dashboard');
 const bookmarksRoutes = require('./routes/bookmarks');
 const contactRoutes = require('./routes/contact');
 const adminRoutes = require('./routes/admin');
+const usersRoutes = require('./routes/users');
+const articlesRoutes = require('./routes/articles');
+const quizzesRoutes = require('./routes/quizzes');
+const feedbackRoutes = require('./routes/feedback');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -41,6 +45,10 @@ app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/bookmarks', bookmarksRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/users', usersRoutes);
+app.use('/api/articles', articlesRoutes);
+app.use('/api/quizzes', quizzesRoutes);
+app.use('/api/feedback', feedbackRoutes);
 
 app.use((err, _req, res, _next) => {
   console.error(err);
