@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import Navbar, { ChildaLogo } from '../components/Navbar';
 import AwarenessSection from '../components/AwarenessSection';
 import IndianLawsSection from '../components/IndianLawsSection';
@@ -158,6 +159,7 @@ const rightsCards = [
 
 export default function HomePage() {
   const { user } = useAuth();
+  const { t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState(null);
 
   return (
@@ -168,28 +170,26 @@ export default function HomePage() {
         <div className="hp-container hp-hero-grid">
           <div className="hp-hero-copy">
             <span className="hp-badge">
-              <Sparkles size={14} /> Welcome to CHILDA
+              <Sparkles size={14} /> {t.hero.badge}
             </span>
             <h1>
-              Protecting Every Child’s <span className="hp-accent">Rights, Health &amp; Future</span>
+              {t.hero.titleStart}
+              <span className="hp-accent">{t.hero.titleAccent}</span>
             </h1>
-            <p>
-              Welcome to CHILDA — your trusted companion for child rights awareness, immunization
-              tracking, healthy growth, and immediate support whenever families need help.
-            </p>
+            <p>{t.hero.subtitle}</p>
             <div className="hp-cta-group">
               <a href="#explore-rights" className="btn hp-btn-primary">
                 <ShieldCheck size={18} />
-                <span>Explore Rights</span>
+                <span>{t.hero.exploreRights}</span>
                 <ArrowRight size={16} />
               </a>
               <a href="#learn-more" className="btn hp-btn-secondary">
                 <BookOpen size={18} />
-                <span>Learn More</span>
+                <span>{t.hero.learnMore}</span>
               </a>
               <a href="#get-help" className="btn hp-btn-help">
                 <HelpCircle size={18} />
-                <span>Get Help</span>
+                <span>{t.hero.getHelp}</span>
               </a>
             </div>
           </div>
@@ -203,12 +203,13 @@ export default function HomePage() {
       <section id="explore-rights" className="hp-section">
         <div className="hp-container">
           <div className="hp-section-head">
-            <h2>Explore Child Rights</h2>
-            <p>Understand the core protections and freedoms every child is entitled to.</p>
+            <h2>{t.rightsSection.heading}</h2>
+            <p>{t.rightsSection.subheading}</p>
           </div>
           <div className="hp-cards-grid">
             {rightsCards.map((cat) => {
               const Icon = cat.icon;
+              const translated = t.rightsSection.cards[cat.id];
               return (
                 <article key={cat.id} className="hp-card rc-card">
                   <div className="rc-art-wrap" style={{ background: cat.bg }}>
@@ -217,14 +218,14 @@ export default function HomePage() {
                   <div className="hp-card-icon" style={{ background: cat.bg, color: cat.accent }}>
                     <Icon size={22} />
                   </div>
-                  <h3>{cat.title}</h3>
-                  <p style={{ flex: 1 }}>{cat.text}</p>
+                  <h3>{translated?.title || cat.title}</h3>
+                  <p style={{ flex: 1 }}>{translated?.text || cat.text}</p>
                   <Link
                     to={`/rights/${cat.id}`}
                     className="btn rc-read-btn"
                     style={{ color: cat.accent, borderColor: cat.bg, background: cat.bg }}
                   >
-                    <span>Read More</span>
+                    <span>{t.rightsSection.readMore}</span>
                     <ArrowRight size={15} />
                   </Link>
                 </article>
@@ -268,19 +269,16 @@ export default function HomePage() {
         <div className="hp-container">
           <div className="hp-help-banner" id="contact">
             <div>
-              <h2>Need Immediate Help or Guidance?</h2>
-              <p>
-                If a child is in danger or you need advice about child welfare, health, or rights,
-                reach out to trusted local emergency or childline services right away.
-              </p>
+              <h2>{t.help.heading}</h2>
+              <p>{t.help.text}</p>
             </div>
             <div className="hp-help-actions">
               <a href="tel:1098" className="btn hp-btn-light">
                 <PhoneCall size={18} />
-                <span>Call Childline: 1098</span>
+                <span>{t.help.call}</span>
               </a>
-              <Link to={user ? '/appointments' : '/auth'} className="btn hp-btn-outline-light">
-                Book a Checkup
+              <Link to={user ? '/appointments' : '/login'} className="btn hp-btn-outline-light">
+                {t.help.book}
               </Link>
             </div>
           </div>
@@ -290,7 +288,7 @@ export default function HomePage() {
       <footer className="hp-footer">
         <div className="hp-container hp-footer-inner">
           <ChildaLogo size={30} />
-          <p>© {new Date().getFullYear()} CHILDA — Child Health, Rights &amp; Learning Assistant.</p>
+          <p>© {new Date().getFullYear()} {t.help.footer}</p>
         </div>
       </footer>
     </div>

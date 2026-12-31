@@ -11,18 +11,20 @@ import {
   Syringe,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-
-const navItems = [
-  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true },
-  { to: '/children', label: 'Children', icon: Baby },
-  { to: '/immunizations', label: 'Immunizations', icon: Syringe },
-  { to: '/growth', label: 'Growth', icon: Ruler },
-  { to: '/activities', label: 'Activities', icon: Activity },
-  { to: '/appointments', label: 'Appointments', icon: Calendar },
-];
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Layout() {
   const { user, logout } = useAuth();
+  const { lang, toggleLang, t } = useLanguage();
+
+  const navItems = [
+    { to: '/dashboard', label: t.sidebar.dashboard, icon: LayoutDashboard, end: true },
+    { to: '/children', label: t.sidebar.children, icon: Baby },
+    { to: '/immunizations', label: t.sidebar.immunizations, icon: Syringe },
+    { to: '/growth', label: t.sidebar.growth, icon: Ruler },
+    { to: '/activities', label: t.sidebar.activities, icon: Activity },
+    { to: '/appointments', label: t.sidebar.appointments, icon: Calendar },
+  ];
 
   return (
     <div className="layout">
@@ -53,9 +55,12 @@ export default function Layout() {
             <strong>{user?.name}</strong>
             <span>{user?.email}</span>
           </div>
+          <button className="btn btn-ghost btn-sm" onClick={toggleLang}>
+            <span>{lang === 'en' ? 'தமிழ்' : 'English'}</span>
+          </button>
           <button className="btn btn-ghost btn-sm" onClick={logout}>
             <LogOut size={15} />
-            <span>Sign out</span>
+            <span>{t.sidebar.signOut}</span>
           </button>
         </div>
       </aside>

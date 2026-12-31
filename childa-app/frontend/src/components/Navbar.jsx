@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { LogOut, Menu, X } from 'lucide-react';
+import { Globe, LogOut, Menu, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 
 export function ChildaLogo({ size = 36 }) {
   return (
@@ -33,19 +34,20 @@ export function ChildaLogo({ size = 36 }) {
   );
 }
 
-const links = [
-  { label: 'Home', href: '/#home' },
-  { label: 'About', href: '/#about' },
-  { label: 'Child Rights', href: '/#explore-rights' },
-  { label: 'Learn', href: '/#learn-more' },
-  { label: 'Quiz', href: '/#quiz' },
-  { label: 'Resources', href: '/#resources' },
-  { label: 'Contact', href: '/#contact' },
-];
-
 export default function Navbar() {
   const { user, logout } = useAuth();
+  const { lang, toggleLang, t } = useLanguage();
   const [open, setOpen] = useState(false);
+
+  const links = [
+    { label: t.nav.home, href: '/#home' },
+    { label: t.nav.about, href: '/#about' },
+    { label: t.nav.rights, href: '/#explore-rights' },
+    { label: t.nav.learn, href: '/#learn-more' },
+    { label: t.nav.quiz, href: '/#quiz' },
+    { label: t.nav.resources, href: '/#resources' },
+    { label: t.nav.contact, href: '/#contact' },
+  ];
 
   const closeMenu = () => setOpen(false);
 
@@ -65,22 +67,32 @@ export default function Navbar() {
         </nav>
 
         <div className="nb-actions">
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm"
+            onClick={toggleLang}
+            title="Switch Language"
+            aria-label="Switch Language"
+          >
+            <Globe size={14} />
+            <span>{lang === 'en' ? 'தமிழ்' : 'EN'}</span>
+          </button>
           {user ? (
             <>
               <Link to="/dashboard" className="btn btn-primary btn-sm">
-                Dashboard
+                {t.nav.dashboard}
               </Link>
-              <button className="btn btn-ghost btn-sm" onClick={logout} title="Sign out">
+              <button className="btn btn-ghost btn-sm" onClick={logout} title={t.nav.signOut}>
                 <LogOut size={14} />
               </button>
             </>
           ) : (
             <>
               <Link to="/login" className="btn btn-ghost btn-sm">
-                Login
+                {t.nav.login}
               </Link>
               <Link to="/register" className="btn btn-primary btn-sm">
-                Register
+                {t.nav.register}
               </Link>
             </>
           )}
