@@ -3,6 +3,7 @@ import { NavLink, Outlet } from 'react-router-dom';
 import {
   Activity,
   Baby,
+  Bookmark,
   Calendar,
   HeartPulse,
   LayoutDashboard,
@@ -24,6 +25,7 @@ export default function Layout() {
     { to: '/growth', label: t.sidebar.growth, icon: Ruler },
     { to: '/activities', label: t.sidebar.activities, icon: Activity },
     { to: '/appointments', label: t.sidebar.appointments, icon: Calendar },
+    { to: '/bookmarks', label: 'My Bookmarks', icon: Bookmark },
   ];
 
   return (

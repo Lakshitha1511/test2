@@ -13,6 +13,7 @@ import ImmunizationsPage from './pages/ImmunizationsPage';
 import GrowthPage from './pages/GrowthPage';
 import ActivitiesPage from './pages/ActivitiesPage';
 import AppointmentsPage from './pages/AppointmentsPage';
+import BookmarksPage from './pages/BookmarksPage';
 
 function PrivateRoute({ children }) {
   const { user, loading } = useAuth();
@@ -47,6 +48,7 @@ export default function App() {
         <Route path="/growth" element={<GrowthPage />} />
         <Route path="/activities" element={<ActivitiesPage />} />
         <Route path="/appointments" element={<AppointmentsPage />} />
+        <Route path="/bookmarks" element={<BookmarksPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

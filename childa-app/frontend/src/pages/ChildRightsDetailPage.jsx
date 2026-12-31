@@ -1,16 +1,50 @@
-import React from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, ExternalLink, ShieldCheck } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft, Bookmark, CheckCircle2, ExternalLink, ShieldCheck } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import { childRightsData, rightsList } from '../data/childRightsData';
+import { useAuth } from '../context/AuthContext';
+import api from '../api';
 
 export default function ChildRightsDetailPage() {
   const { category } = useParams();
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const [saved, setSaved] = useState(false);
   const data = childRightsData[category];
+
+  useEffect(() => {
+    if (!user || !data) return;
+    api
+      .get('/bookmarks')
+      .then((res) => setSaved(res.data.some((b) => b.itemId === `rights-${data.id}`)))
+      .catch(() => {});
+  }, [user, data?.id]);
 
   if (!data) {
     return <Navigate to="/rights/education" replace />;
   }
+
+  const toggleBookmark = async () => {
+    if (!user) {
+      navigate('/login');
+      return;
+    }
+    const itemId = `rights-${data.id}`;
+    if (saved) {
+      await api.delete(`/bookmarks/${itemId}`);
+      setSaved(false);
+    } else {
+      await api.post('/bookmarks', {
+        itemId,
+        title: data.title,
+        category: 'Child Rights',
+        description: data.definition,
+        url: `/rights/${data.id}`,
+      });
+      setSaved(true);
+    }
+  };
 
   return (
     <div className="hp">
@@ -35,9 +69,15 @@ export default function ChildRightsDetailPage() {
         </div>
 
         <section className="card rd-hero" style={{ borderTop: `4px solid ${data.accent}`, marginBottom: '1.5rem' }}>
-          <span className="badge" style={{ background: data.bg, color: data.accent, marginBottom: '0.75rem' }}>
-            {data.article}
-          </span>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.75rem' }}>
+            <span className="badge" style={{ background: data.bg, color: data.accent }}>
+              {data.article}
+            </span>
+            <button type="button" className={`btn btn-sm ${saved ? 'btn-primary' : 'btn-ghost'}`} onClick={toggleBookmark}>
+              <Bookmark size={14} />
+              <span>{saved ? 'Saved' : 'Save Bookmark'}</span>
+            </button>
+          </div>
           <h1 style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.4rem)', marginBottom: '0.6rem' }}>
             {data.title}
           </h1>

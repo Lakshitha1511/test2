@@ -11,6 +11,7 @@ const growthRoutes = require('./routes/growth');
 const activitiesRoutes = require('./routes/activities');
 const appointmentsRoutes = require('./routes/appointments');
 const dashboardRoutes = require('./routes/dashboard');
+const bookmarksRoutes = require('./routes/bookmarks');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -35,6 +36,7 @@ app.use('/api/growth', growthRoutes);
 app.use('/api/activities', activitiesRoutes);
 app.use('/api/appointments', appointmentsRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/bookmarks', bookmarksRoutes);
 
 app.use((err, _req, res, _next) => {
   console.error(err);
