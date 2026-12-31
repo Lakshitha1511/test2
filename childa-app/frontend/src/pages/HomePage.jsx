@@ -15,6 +15,7 @@ import { useAuth } from '../context/AuthContext';
 import Navbar, { ChildaLogo } from '../components/Navbar';
 import AwarenessSection from '../components/AwarenessSection';
 import IndianLawsSection from '../components/IndianLawsSection';
+import LearningModuleSection from '../components/LearningModuleSection';
 
 function HeroIllustration() {
   return (
@@ -255,40 +256,7 @@ export default function HomePage() {
 
       <IndianLawsSection />
 
-      <section id="learn-more" className="hp-section">
-        <div className="hp-container hp-learn-grid">
-          <div>
-            <h2>How CHILDA Supports Families</h2>
-            <p style={{ color: 'var(--muted)', marginTop: '0.6rem' }}>
-              Bring child health records, vaccination reminders, growth tracking, and daily
-              learning milestones together in one simple, private workspace.
-            </p>
-            <ul className="hp-checklist">
-              <li>Track immunizations and upcoming pediatric appointments</li>
-              <li>Log height, weight, nutrition, and developmental activities</li>
-              <li>Quick access to child rights guidance and help resources</li>
-            </ul>
-            <Link to={user ? '/dashboard' : '/auth'} className="btn hp-btn-primary" style={{ marginTop: '1.25rem' }}>
-              {user ? 'Open Dashboard' : 'Get Started Free'}
-              <ArrowRight size={16} />
-            </Link>
-          </div>
-          <div className="hp-stats-panel">
-            <div>
-              <strong>24/7</strong>
-              <span>Support Resources</span>
-            </div>
-            <div>
-              <strong>100%</strong>
-              <span>Family-Focused Design</span>
-            </div>
-            <div>
-              <strong>6+</strong>
-              <span>Care &amp; Tracking Tools</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <LearningModuleSection />
 
       <section id="get-help" className="hp-section">
         <div className="hp-container">

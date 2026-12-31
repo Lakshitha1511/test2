@@ -1127,3 +1127,78 @@ tbody tr:hover {
   font-weight: 600;
   text-decoration: underline;
 }
+
+/* ===== Interactive Learning Module ===== */
+.lm-progress-card {
+  margin-bottom: 1.25rem;
+}
+
+.lm-progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.lm-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.lm-bar-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.lm-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0d9488, #0284c7);
+  transition: width 0.35s ease;
+}
+
+.lm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 1.1rem;
+}
+
+.lm-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.lm-art-wrap {
+  border-radius: 10px;
+  padding: 0.65rem;
+  display: grid;
+  place-items: center;
+}
+
+.lm-art {
+  width: 100%;
+  max-width: 100px;
+  height: 52px;
+}
+
+.lm-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lm-example {
+  font-size: 0.84rem;
+  background: #f8fafc;
+  border-left: 3px solid var(--primary);
+  padding: 0.5rem 0.65rem;
+  border-radius: 0 6px 6px 0;
+  color: var(--text);
+}
