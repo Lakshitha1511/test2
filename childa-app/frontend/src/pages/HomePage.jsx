@@ -1,14 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BookOpen,
-  HeartHandshake,
+  HeartPulse,
   HelpCircle,
+  MessageCircleHeart,
   PhoneCall,
   ShieldCheck,
   Sparkles,
-  Sun,
+  X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Navbar, { ChildaLogo } from '../components/Navbar';
@@ -78,29 +79,81 @@ function HeroIllustration() {
 
 const rightsCards = [
   {
-    icon: ShieldCheck,
-    title: 'Right to Protection',
-    text: 'Every child deserves safety from harm, neglect, and exploitation in every environment.',
-  },
-  {
+    id: 'education',
     icon: BookOpen,
-    title: 'Right to Education',
-    text: 'Access to joyful learning, developmental milestones, and equal opportunities to grow.',
+    title: 'Education',
+    accent: '#0284c7',
+    bg: '#e0f2fe',
+    text: 'Every child has the right to quality learning, curiosity, and equal opportunities to grow.',
+    details:
+      'Education empowers children with knowledge, creativity, and confidence. It includes access to safe schools, books, play-based learning, and support to reach developmental milestones.',
+    art: (
+      <svg viewBox="0 0 120 72" fill="none" className="rc-art" aria-hidden="true">
+        <rect x="14" y="18" width="40" height="38" rx="6" fill="#0284c7" opacity="0.18" />
+        <rect x="20" y="14" width="40" height="38" rx="6" fill="#0284c7" opacity="0.85" />
+        <path d="M60 18c8-5 24-5 36 0v34c-12-5-28-5-36 0V18z" fill="#38bdf8" />
+        <circle cx="96" cy="20" r="8" fill="#fde68a" />
+      </svg>
+    ),
   },
   {
-    icon: Sun,
-    title: 'Right to Health',
-    text: 'Timely immunizations, proper nutrition, regular checkups, and compassionate care.',
+    id: 'health',
+    icon: HeartPulse,
+    title: 'Health',
+    accent: '#0d9488',
+    bg: '#ccfbf1',
+    text: 'Timely immunizations, balanced nutrition, clean water, and regular medical care.',
+    details:
+      'Good health is the foundation of a happy childhood. Families can track vaccines, height and weight growth, wellness checkups, and daily nutrition to keep children thriving.',
+    art: (
+      <svg viewBox="0 0 120 72" fill="none" className="rc-art" aria-hidden="true">
+        <circle cx="60" cy="36" r="28" fill="#0d9488" opacity="0.15" />
+        <path d="M60 54s-20-11-20-25a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 14-20 25-20 25z" fill="#0d9488" />
+        <path d="M46 35h8l4-8 5 15 4-7h7" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
   },
   {
-    icon: HeartHandshake,
-    title: 'Right to Be Heard',
-    text: 'Respect for every child’s voice, dignity, and emotional well-being.',
+    id: 'protection',
+    icon: ShieldCheck,
+    title: 'Protection',
+    accent: '#4f46e5',
+    bg: '#e0e7ff',
+    text: 'Safety from harm, abuse, neglect, and exploitation in every home and community.',
+    details:
+      'Every child deserves to feel safe and cared for. Protection means knowing trusted adults, understanding personal boundaries, and having immediate access to emergency helplines like 1098.',
+    art: (
+      <svg viewBox="0 0 120 72" fill="none" className="rc-art" aria-hidden="true">
+        <circle cx="60" cy="36" r="28" fill="#4f46e5" opacity="0.14" />
+        <path d="M60 12l24 9v18c0 14-10 22-24 27-14-5-24-13-24-27V21l24-9z" fill="#4f46e5" />
+        <path d="M50 36l7 7 14-14" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  {
+    id: 'participation',
+    icon: MessageCircleHeart,
+    title: 'Participation',
+    accent: '#d97706',
+    bg: '#fef3c7',
+    text: 'Freedom to express thoughts, ask questions, and be respected in decisions affecting them.',
+    details:
+      'Children have valuable ideas and feelings. Encouraging participation helps them build confidence, empathy, and leadership while ensuring their voices are genuinely heard.',
+    art: (
+      <svg viewBox="0 0 120 72" fill="none" className="rc-art" aria-hidden="true">
+        <rect x="20" y="16" width="52" height="32" rx="12" fill="#f59e0b" />
+        <rect x="52" y="28" width="48" height="28" rx="12" fill="#fbbf24" />
+        <circle cx="38" cy="32" r="3" fill="#fff" />
+        <circle cx="48" cy="32" r="3" fill="#fff" />
+        <circle cx="58" cy="32" r="3" fill="#fff" />
+      </svg>
+    ),
   },
 ];
 
 export default function HomePage() {
   const { user } = useAuth();
+  const [activeCategory, setActiveCategory] = useState(null);
 
   return (
     <div className="hp" id="home">
@@ -149,18 +202,53 @@ export default function HomePage() {
             <p>Understand the core protections and freedoms every child is entitled to.</p>
           </div>
           <div className="hp-cards-grid">
-            {rightsCards.map(({ icon: Icon, title, text }) => (
-              <article key={title} className="hp-card">
-                <div className="hp-card-icon">
-                  <Icon size={22} />
-                </div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
+            {rightsCards.map((cat) => {
+              const Icon = cat.icon;
+              return (
+                <article key={cat.id} className="hp-card rc-card">
+                  <div className="rc-art-wrap" style={{ background: cat.bg }}>
+                    {cat.art}
+                  </div>
+                  <div className="hp-card-icon" style={{ background: cat.bg, color: cat.accent }}>
+                    <Icon size={22} />
+                  </div>
+                  <h3>{cat.title}</h3>
+                  <p style={{ flex: 1 }}>{cat.text}</p>
+                  <button
+                    type="button"
+                    className="btn rc-read-btn"
+                    style={{ color: cat.accent, borderColor: cat.bg, background: cat.bg }}
+                    onClick={() => setActiveCategory(cat)}
+                  >
+                    <span>Read More</span>
+                    <ArrowRight size={15} />
+                  </button>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
+
+      {activeCategory && (
+        <div className="rc-modal-backdrop" onClick={() => setActiveCategory(null)}>
+          <div className="card rc-modal" onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+              <h3 style={{ fontSize: '1.3rem', color: activeCategory.accent }}>{activeCategory.title}</h3>
+              <button className="btn btn-ghost btn-sm" onClick={() => setActiveCategory(null)} aria-label="Close">
+                <X size={16} />
+              </button>
+            </div>
+            <div className="rc-art-wrap" style={{ background: activeCategory.bg, marginBottom: '1rem' }}>
+              {activeCategory.art}
+            </div>
+            <p style={{ color: 'var(--text)', marginBottom: '1.15rem' }}>{activeCategory.details}</p>
+            <button className="btn btn-primary" onClick={() => setActiveCategory(null)}>
+              Got it
+            </button>
+          </div>
+        </div>
+      )}
 
       <section id="learn-more" className="hp-section hp-section-alt">
         <div className="hp-container hp-learn-grid">

@@ -929,3 +929,52 @@ tbody tr:hover {
   font-size: 0.78rem;
   font-weight: 500;
 }
+
+/* ===== Rights Category Cards & Modal ===== */
+.rc-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.rc-art-wrap {
+  border-radius: 12px;
+  padding: 0.75rem;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1rem;
+}
+
+.rc-art {
+  width: 100%;
+  max-width: 140px;
+  height: 76px;
+}
+
+.rc-read-btn {
+  margin-top: 1rem;
+  width: fit-content;
+  padding: 0.48rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.86rem;
+}
+
+.rc-read-btn:hover {
+  transform: translateX(3px);
+}
+
+.rc-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.rc-modal {
+  width: 100%;
+  max-width: 460px;
+  animation: fadeUp 0.22s ease-out both;
+}
