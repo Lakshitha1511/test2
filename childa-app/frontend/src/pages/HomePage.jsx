@@ -14,6 +14,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import Navbar, { ChildaLogo } from '../components/Navbar';
 import AwarenessSection from '../components/AwarenessSection';
+import IndianLawsSection from '../components/IndianLawsSection';
 
 function HeroIllustration() {
   return (
@@ -252,7 +253,9 @@ export default function HomePage() {
 
       <AwarenessSection />
 
-      <section id="learn-more" className="hp-section hp-section-alt">
+      <IndianLawsSection />
+
+      <section id="learn-more" className="hp-section">
         <div className="hp-container hp-learn-grid">
           <div>
             <h2>How CHILDA Supports Families</h2>

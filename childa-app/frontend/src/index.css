@@ -1065,3 +1065,65 @@ tbody tr:hover {
   color: var(--muted);
   font-size: 0.9rem;
 }
+
+/* ===== Indian Child Rights Laws Section ===== */
+.laws-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+
+.law-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.law-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.law-head h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.1rem;
+}
+
+.law-full {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.law-summary {
+  font-size: 0.93rem;
+  color: var(--text);
+}
+
+.law-list {
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.89rem;
+  color: var(--muted);
+  flex: 1;
+}
+
+.law-ref {
+  width: fit-content;
+  margin-top: 0.25rem;
+}
+
+.laws-note {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.laws-note a {
+  color: var(--primary-dark);
+  font-weight: 600;
+  text-decoration: underline;
+}
