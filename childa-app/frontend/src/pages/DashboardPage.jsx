@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Award, Baby, Bookmark, BookOpen, Calendar, CheckCircle2, Syringe, Trophy } from 'lucide-react';
+import { Award, Baby, Bell, Bookmark, BookOpen, Calendar, CheckCircle2, Syringe, Trophy } from 'lucide-react';
 import api from '../api';
 
 const TOTAL_LESSONS = 4;
@@ -8,6 +8,7 @@ const TOTAL_LESSONS = 4;
 export default function DashboardPage() {
   const [data, setData] = useState(null);
   const [bookmarks, setBookmarks] = useState([]);
+  const [announcements, setAnnouncements] = useState([]);
   const [error, setError] = useState('');
 
   const completedLessons = (() => {
@@ -30,10 +31,11 @@ export default function DashboardPage() {
   const lessonPct = Math.round((completedLessons.length / TOTAL_LESSONS) * 100);
 
   useEffect(() => {
-    Promise.all([api.get('/dashboard'), api.get('/bookmarks')])
-      .then(([dashRes, bmRes]) => {
+    Promise.all([api.get('/dashboard'), api.get('/bookmarks'), api.get('/announcements')])
+      .then(([dashRes, bmRes, annRes]) => {
         setData(dashRes.data);
         setBookmarks(bmRes.data || []);
+        setAnnouncements(annRes.data || []);
       })
       .catch(() => setError('Could not load dashboard summary.'));
   }, []);
@@ -108,6 +110,28 @@ export default function DashboardPage() {
             <div className="stat-label">Children Profiles</div>
           </div>
         </div>
+      </div>
+
+      <div className="card" style={{ marginBottom: '1.25rem' }}>
+        <h3 style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+          <Bell size={18} style={{ color: 'var(--primary-dark)' }} />
+          <span>Announcements &amp; Child Rights Updates</span>
+        </h3>
+        {announcements.length === 0 ? (
+          <div className="empty-state" style={{ padding: '1rem' }}>No announcements at the moment.</div>
+        ) : (
+          announcements.slice(0, 5).map((a) => (
+            <div key={a._id} className="list-item">
+              <div>
+                <strong>{a.title}</strong>
+                <div style={{ fontSize: '0.85rem', color: 'var(--muted)' }}>{a.message}</div>
+              </div>
+              <span className={`badge ${a.priority === 'urgent' ? 'badge-danger' : a.priority === 'important' ? 'badge-warning' : 'badge-info'}`}>
+                {a.priority}
+              </span>
+            </div>
+          ))
+        )}
       </div>
 
       <div className="grid-2" style={{ marginBottom: '1.25rem' }}>

@@ -18,6 +18,7 @@ const usersRoutes = require('./routes/users');
 const articlesRoutes = require('./routes/articles');
 const quizzesRoutes = require('./routes/quizzes');
 const feedbackRoutes = require('./routes/feedback');
+const announcementsRoutes = require('./routes/announcements');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -49,6 +50,7 @@ app.use('/api/users', usersRoutes);
 app.use('/api/articles', articlesRoutes);
 app.use('/api/quizzes', quizzesRoutes);
 app.use('/api/feedback', feedbackRoutes);
+app.use('/api/announcements', announcementsRoutes);
 
 app.use((err, _req, res, _next) => {
   console.error(err);

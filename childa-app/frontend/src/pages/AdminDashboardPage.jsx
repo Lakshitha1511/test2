@@ -10,6 +10,8 @@ export default function AdminDashboardPage() {
   const [users, setUsers] = useState([]);
   const [resources, setResources] = useState([]);
   const [feedback, setFeedback] = useState([]);
+  const [announcements, setAnnouncements] = useState([]);
+  const [annForm, setAnnForm] = useState({ title: '', priority: 'info', message: '' });
   const [error, setError] = useState('');
   const [form, setForm] = useState({
     title: '',
@@ -21,16 +23,18 @@ export default function AdminDashboardPage() {
 
   const loadAll = async () => {
     try {
-      const [sRes, uRes, rRes, fRes] = await Promise.all([
+      const [sRes, uRes, rRes, fRes, aRes] = await Promise.all([
         api.get('/admin/stats'),
         api.get('/admin/users'),
         api.get('/admin/resources'),
         api.get('/admin/feedback'),
+        api.get('/announcements'),
       ]);
       setStats(sRes.data);
       setUsers(uRes.data);
       setResources(rRes.data);
       setFeedback(fRes.data);
+      setAnnouncements(aRes.data);
     } catch (err) {
       setError(err.response?.data?.message || 'Could not load admin data.');
     }
@@ -70,6 +74,18 @@ export default function AdminDashboardPage() {
   const deleteUser = async (id) => {
     if (!window.confirm('Delete this user account?')) return;
     await api.delete(`/admin/users/${id}`);
+    loadAll();
+  };
+
+  const addAnnouncement = async (e) => {
+    e.preventDefault();
+    await api.post('/announcements', annForm);
+    setAnnForm({ title: '', priority: 'info', message: '' });
+    loadAll();
+  };
+
+  const deleteAnnouncement = async (id) => {
+    await api.delete(`/announcements/${id}`);
     loadAll();
   };
 
@@ -126,6 +142,9 @@ export default function AdminDashboardPage() {
         </button>
         <button className={`btn btn-sm ${tab === 'feedback' ? 'btn-primary' : 'btn-ghost'}`} onClick={() => setTab('feedback')}>
           Feedback Monitoring
+        </button>
+        <button className={`btn btn-sm ${tab === 'announcements' ? 'btn-primary' : 'btn-ghost'}`} onClick={() => setTab('announcements')}>
+          Announcements
         </button>
       </div>
 
@@ -266,6 +285,71 @@ export default function AdminDashboardPage() {
             </table>
           )}
         </div>
+      )}
+      {tab === 'announcements' && (
+        <>
+          <div className="card" style={{ marginBottom: '1.25rem' }}>
+            <h3 style={{ marginBottom: '0.85rem' }}>Publish Announcement</h3>
+            <form onSubmit={addAnnouncement}>
+              <div className="form-grid">
+                <div className="field">
+                  <label>Title</label>
+                  <input required value={annForm.title} onChange={(e) => setAnnForm({ ...annForm, title: e.target.value })} />
+                </div>
+                <div className="field">
+                  <label>Priority</label>
+                  <select value={annForm.priority} onChange={(e) => setAnnForm({ ...annForm, priority: e.target.value })}>
+                    <option value="info">info</option>
+                    <option value="important">important</option>
+                    <option value="urgent">urgent</option>
+                  </select>
+                </div>
+              </div>
+              <div className="field" style={{ marginBottom: '0.85rem' }}>
+                <label>Message</label>
+                <textarea rows={2} required value={annForm.message} onChange={(e) => setAnnForm({ ...annForm, message: e.target.value })} />
+              </div>
+              <button className="btn btn-primary" type="submit">Publish Announcement</button>
+            </form>
+          </div>
+
+          <div className="card table-wrap">
+            {announcements.length === 0 ? (
+              <div className="empty-state">No announcements published yet.</div>
+            ) : (
+              <table>
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Priority</th>
+                    <th>Message</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {announcements.map((a) => (
+                    <tr key={a._id}>
+                      <td><strong>{a.title}</strong></td>
+                      <td>
+                        <span className={`badge ${a.priority === 'urgent' ? 'badge-danger' : a.priority === 'important' ? 'badge-warning' : 'badge-info'}`}>
+                          {a.priority}
+                        </span>
+                      </td>
+                      <td>{a.message}</td>
+                      <td>{new Date(a.createdAt).toLocaleDateString()}</td>
+                      <td>
+                        <button className="btn btn-danger btn-sm" onClick={() => deleteAnnouncement(a._id)}>
+                          <Trash2 size={14} />
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </>
       )}
     </div>
   );
