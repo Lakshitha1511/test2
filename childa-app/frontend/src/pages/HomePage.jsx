@@ -21,6 +21,7 @@ import ChildRightsQuiz from '../components/ChildRightsQuiz';
 import SearchResourcesSection from '../components/SearchResourcesSection';
 import FaqSection from '../components/FaqSection';
 import ContactFormSection from '../components/ContactFormSection';
+import ResourcesLibrarySection from '../components/ResourcesLibrarySection';
 
 function HeroIllustration() {
   return (
@@ -260,6 +261,8 @@ export default function HomePage() {
       <AwarenessSection />
 
       <IndianLawsSection />
+
+      <ResourcesLibrarySection />
 
       <LearningModuleSection />
 

@@ -1536,3 +1536,125 @@ tbody tr:hover {
   font-size: 0.9rem;
   font-weight: 600;
 }
+
+/* ===== CHILDA AI Chatbot ===== */
+.cb-root {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.cb-fab {
+  border-radius: 999px;
+  padding: 0.7rem 1.15rem;
+  box-shadow: 0 10px 24px rgba(13, 148, 136, 0.35);
+}
+
+.cb-window {
+  width: min(360px, calc(100vw - 2rem));
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: fadeUp 0.2s ease-out both;
+}
+
+.cb-header {
+  background: linear-gradient(135deg, #0d9488, #0284c7);
+  color: #ffffff;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cb-header strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.cb-header span {
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+.cb-close {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.cb-messages {
+  padding: 0.85rem;
+  max-height: 280px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  background: #f8fafc;
+}
+
+.cb-msg {
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  max-width: 88%;
+}
+
+.cb-msg.bot {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  align-self: flex-start;
+}
+
+.cb-msg.user {
+  background: var(--primary);
+  color: #ffffff;
+  align-self: flex-end;
+}
+
+.cb-msg.urgent {
+  border-color: #fca5a5;
+  background: #fef2f2;
+}
+
+.cb-urgent-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #b91c1c;
+  font-weight: 700;
+  font-size: 0.78rem;
+  margin-bottom: 0.25rem;
+}
+
+.cb-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.55rem 0.85rem;
+  border-top: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.cb-form {
+  display: flex;
+  gap: 0.45rem;
+  padding: 0.65rem 0.85rem;
+  border-top: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.cb-form input {
+  flex: 1;
+  padding: 0.48rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
