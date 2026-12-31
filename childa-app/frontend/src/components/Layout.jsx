@@ -13,7 +13,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 
 const navItems = [
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
+  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/children', label: 'Children', icon: Baby },
   { to: '/immunizations', label: 'Immunizations', icon: Syringe },
   { to: '/growth', label: 'Growth', icon: Ruler },

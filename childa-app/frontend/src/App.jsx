@@ -2,6 +2,7 @@ import React from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import Layout from './components/Layout';
+import HomePage from './pages/HomePage';
 import AuthPage from './pages/AuthPage';
 import DashboardPage from './pages/DashboardPage';
 import ChildrenPage from './pages/ChildrenPage';
@@ -19,21 +20,21 @@ function PrivateRoute({ children }) {
 export default function App() {
   return (
     <Routes>
+      <Route path="/" element={<HomePage />} />
       <Route path="/auth" element={<AuthPage />} />
       <Route
-        path="/"
         element={
           <PrivateRoute>
             <Layout />
           </PrivateRoute>
         }
       >
-        <Route index element={<DashboardPage />} />
-        <Route path="children" element={<ChildrenPage />} />
-        <Route path="immunizations" element={<ImmunizationsPage />} />
-        <Route path="growth" element={<GrowthPage />} />
-        <Route path="activities" element={<ActivitiesPage />} />
-        <Route path="appointments" element={<AppointmentsPage />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/children" element={<ChildrenPage />} />
+        <Route path="/immunizations" element={<ImmunizationsPage />} />
+        <Route path="/growth" element={<GrowthPage />} />
+        <Route path="/activities" element={<ActivitiesPage />} />
+        <Route path="/appointments" element={<AppointmentsPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
