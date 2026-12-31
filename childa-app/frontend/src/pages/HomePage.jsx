@@ -20,6 +20,7 @@ import LearningModuleSection from '../components/LearningModuleSection';
 import ChildRightsQuiz from '../components/ChildRightsQuiz';
 import SearchResourcesSection from '../components/SearchResourcesSection';
 import FaqSection from '../components/FaqSection';
+import ContactFormSection from '../components/ContactFormSection';
 
 function HeroIllustration() {
   return (
@@ -270,7 +271,7 @@ export default function HomePage() {
 
       <section id="get-help" className="hp-section">
         <div className="hp-container">
-          <div className="hp-help-banner" id="contact">
+          <div className="hp-help-banner">
             <div>
               <h2>{t.help.heading}</h2>
               <p>{t.help.text}</p>
@@ -287,6 +288,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <ContactFormSection />
 
       <footer className="hp-footer">
         <div className="hp-container hp-footer-inner">
