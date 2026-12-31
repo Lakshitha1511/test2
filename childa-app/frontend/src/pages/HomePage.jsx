@@ -11,36 +11,7 @@ import {
   Sun,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-
-function ChildaLogo({ size = 38 }) {
-  return (
-    <div className="hp-logo">
-      <svg width={size} height={size} viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <rect width="48" height="48" rx="14" fill="url(#childaGrad)" />
-        <circle cx="24" cy="17" r="6" fill="#FFFFFF" />
-        <path
-          d="M14 34c0-5.523 4.477-10 10-10s10 4.477 10 10"
-          stroke="#FFFFFF"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M18 14c1.5-2.5 4-4 6-4s4.5 1.5 6 4"
-          stroke="#FDE68A"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-        />
-        <defs>
-          <linearGradient id="childaGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#0D9488" />
-            <stop offset="1" stopColor="#0284C7" />
-          </linearGradient>
-        </defs>
-      </svg>
-      <span>CHILDA</span>
-    </div>
-  );
-}
+import Navbar, { ChildaLogo } from '../components/Navbar';
 
 function HeroIllustration() {
   return (
@@ -132,29 +103,8 @@ export default function HomePage() {
   const { user } = useAuth();
 
   return (
-    <div className="hp">
-      <header className="hp-nav">
-        <div className="hp-container hp-nav-inner">
-          <Link to="/">
-            <ChildaLogo />
-          </Link>
-
-          <nav className="hp-nav-links">
-            <a href="#explore-rights">Rights</a>
-            <a href="#learn-more">Learn More</a>
-            <a href="#get-help">Get Help</a>
-            {user ? (
-              <Link to="/dashboard" className="btn btn-primary btn-sm">
-                Dashboard
-              </Link>
-            ) : (
-              <Link to="/auth" className="btn btn-primary btn-sm">
-                Sign In
-              </Link>
-            )}
-          </nav>
-        </div>
-      </header>
+    <div className="hp" id="home">
+      <Navbar />
 
       <section className="hp-hero">
         <div className="hp-container hp-hero-grid">
@@ -249,7 +199,7 @@ export default function HomePage() {
 
       <section id="get-help" className="hp-section">
         <div className="hp-container">
-          <div className="hp-help-banner">
+          <div className="hp-help-banner" id="contact">
             <div>
               <h2>Need Immediate Help or Guidance?</h2>
               <p>
