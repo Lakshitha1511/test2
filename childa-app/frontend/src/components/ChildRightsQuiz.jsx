@@ -21,6 +21,10 @@ export default function ChildRightsQuiz() {
 
   const nextQuestion = () => {
     if (index + 1 >= total) {
+      const pct = Math.round((score / total) * 100);
+      localStorage.setItem('childa_quiz_last', JSON.stringify({ score, total, percent: pct }));
+      const prevBest = Number(localStorage.getItem('childa_quiz_best') || 0);
+      if (pct > prevBest) localStorage.setItem('childa_quiz_best', String(pct));
       setFinished(true);
     } else {
       setIndex((i) => i + 1);
