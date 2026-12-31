@@ -1001,3 +1001,67 @@ tbody tr:hover {
   color: var(--text);
   font-size: 0.95rem;
 }
+
+/* ===== Awareness & Safety Section ===== */
+.aw-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.aw-tab {
+  background: #ffffff;
+  color: var(--muted);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 0.52rem 1rem;
+}
+
+.aw-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.aw-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.aw-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.aw-box h4 {
+  font-size: 0.98rem;
+  margin-bottom: 0.55rem;
+}
+
+.aw-box ul {
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.aw-footer {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 0.9rem;
+}

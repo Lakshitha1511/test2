@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Navbar, { ChildaLogo } from '../components/Navbar';
+import AwarenessSection from '../components/AwarenessSection';
 
 function HeroIllustration() {
   return (
@@ -248,6 +249,8 @@ export default function HomePage() {
           </div>
         </div>
       )}
+
+      <AwarenessSection />
 
       <section id="learn-more" className="hp-section hp-section-alt">
         <div className="hp-container hp-learn-grid">
