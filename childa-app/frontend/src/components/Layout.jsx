@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   LogOut,
   Ruler,
+  ShieldCheck,
   Syringe,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -26,6 +27,7 @@ export default function Layout() {
     { to: '/activities', label: t.sidebar.activities, icon: Activity },
     { to: '/appointments', label: t.sidebar.appointments, icon: Calendar },
     { to: '/bookmarks', label: 'My Bookmarks', icon: Bookmark },
+    ...(user?.role === 'admin' ? [{ to: '/admin', label: 'Admin', icon: ShieldCheck }] : []),
   ];
 
   return (

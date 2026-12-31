@@ -15,6 +15,7 @@ import GrowthPage from './pages/GrowthPage';
 import ActivitiesPage from './pages/ActivitiesPage';
 import AppointmentsPage from './pages/AppointmentsPage';
 import BookmarksPage from './pages/BookmarksPage';
+import AdminDashboardPage from './pages/AdminDashboardPage';
 import ChildaChatbot from './components/ChildaChatbot';
 
 function PrivateRoute({ children }) {
@@ -53,6 +54,7 @@ export default function App() {
           <Route path="/activities" element={<ActivitiesPage />} />
           <Route path="/appointments" element={<AppointmentsPage />} />
           <Route path="/bookmarks" element={<BookmarksPage />} />
+          <Route path="/admin" element={<AdminDashboardPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
