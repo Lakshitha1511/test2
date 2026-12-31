@@ -297,7 +297,12 @@ export default function HomePage() {
       <footer className="hp-footer">
         <div className="hp-container hp-footer-inner">
           <ChildaLogo size={30} />
-          <p>© {new Date().getFullYear()} {t.help.footer}</p>
+          <p>
+            © {new Date().getFullYear()} {t.help.footer}{' '}
+            <Link to="/privacy" style={{ color: 'var(--primary-dark)', fontWeight: 600, textDecoration: 'underline' }}>
+              Child Privacy &amp; Safety
+            </Link>
+          </p>
         </div>
       </footer>
     </div>

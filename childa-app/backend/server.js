@@ -19,13 +19,16 @@ const articlesRoutes = require('./routes/articles');
 const quizzesRoutes = require('./routes/quizzes');
 const feedbackRoutes = require('./routes/feedback');
 const announcementsRoutes = require('./routes/announcements');
+const { securityHeaders, sanitizeInput, authRateLimit } = require('./middleware/security');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/childa';
 
+app.use(securityHeaders);
 app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173', credentials: true }));
-app.use(express.json());
+app.use(express.json({ limit: '200kb' }));
+app.use(sanitizeInput);
 app.use(morgan('dev'));
 
 app.get('/api/health', (_req, res) => {
@@ -36,7 +39,7 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
-app.use('/api/auth', authRoutes);
+app.use('/api/auth', authRateLimit, authRoutes);
 app.use('/api/children', childrenRoutes);
 app.use('/api/immunizations', immunizationsRoutes);
 app.use('/api/growth', growthRoutes);

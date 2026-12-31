@@ -8,6 +8,7 @@ import RegisterPage from './pages/RegisterPage';
 import LogoutPage from './pages/LogoutPage';
 import ChildRightsDetailPage from './pages/ChildRightsDetailPage';
 import SupportPage from './pages/SupportPage';
+import PrivacyPage from './pages/PrivacyPage';
 import DashboardPage from './pages/DashboardPage';
 import ChildrenPage from './pages/ChildrenPage';
 import ImmunizationsPage from './pages/ImmunizationsPage';
@@ -36,6 +37,7 @@ export default function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/rights/:category" element={<ChildRightsDetailPage />} />
         <Route path="/support" element={<SupportPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/logout" element={<LogoutPage />} />
