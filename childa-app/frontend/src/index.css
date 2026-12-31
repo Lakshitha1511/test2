@@ -978,3 +978,26 @@ tbody tr:hover {
   max-width: 460px;
   animation: fadeUp 0.22s ease-out both;
 }
+
+/* ===== Rights Detail Page ===== */
+.rd-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.rd-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.rd-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: var(--text);
+  font-size: 0.95rem;
+}

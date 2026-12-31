@@ -214,15 +214,14 @@ export default function HomePage() {
                   </div>
                   <h3>{cat.title}</h3>
                   <p style={{ flex: 1 }}>{cat.text}</p>
-                  <button
-                    type="button"
+                  <Link
+                    to={`/rights/${cat.id}`}
                     className="btn rc-read-btn"
                     style={{ color: cat.accent, borderColor: cat.bg, background: cat.bg }}
-                    onClick={() => setActiveCategory(cat)}
                   >
                     <span>Read More</span>
                     <ArrowRight size={15} />
-                  </button>
+                  </Link>
                 </article>
               );
             })}

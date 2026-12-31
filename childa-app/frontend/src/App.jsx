@@ -6,6 +6,7 @@ import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import LogoutPage from './pages/LogoutPage';
+import ChildRightsDetailPage from './pages/ChildRightsDetailPage';
 import DashboardPage from './pages/DashboardPage';
 import ChildrenPage from './pages/ChildrenPage';
 import ImmunizationsPage from './pages/ImmunizationsPage';
@@ -28,6 +29,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
+      <Route path="/rights/:category" element={<ChildRightsDetailPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/logout" element={<LogoutPage />} />
