@@ -16,6 +16,7 @@ import Navbar, { ChildaLogo } from '../components/Navbar';
 import AwarenessSection from '../components/AwarenessSection';
 import IndianLawsSection from '../components/IndianLawsSection';
 import LearningModuleSection from '../components/LearningModuleSection';
+import ChildRightsQuiz from '../components/ChildRightsQuiz';
 
 function HeroIllustration() {
   return (
@@ -257,6 +258,8 @@ export default function HomePage() {
       <IndianLawsSection />
 
       <LearningModuleSection />
+
+      <ChildRightsQuiz />
 
       <section id="get-help" className="hp-section">
         <div className="hp-container">
