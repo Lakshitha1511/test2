@@ -1470,3 +1470,56 @@ tbody tr:hover {
 .dash-ach span {
   font-size: 0.78rem;
 }
+
+/* ===== FAQ Accordion ===== */
+.faq-wrap {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.faq-item {
+  padding: 1rem 1.15rem;
+}
+
+.faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.faq-q {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.faq-chevron {
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+
+.faq-chevron.open {
+  transform: rotate(180deg);
+  color: var(--primary-dark);
+}
+
+.faq-a {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.93rem;
+  color: var(--muted);
+}
